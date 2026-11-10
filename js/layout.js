@@ -90,7 +90,7 @@
       '<div><h5>' + esc(T('Poland Abroad')) + '</h5><ul><li><a href="' + ROOT + 'culture.html">' + esc(T('Culture')) + '</a></li><li><a href="' + ROOT + 'communities.html">' + esc(T('Communities')) + '</a></li><li><a href="' + ROOT + 'events.html">' + esc(T('Events')) + '</a></li></ul></div>' +
       '<div><h5>' + esc(T('Play & Shop')) + '</h5><ul><li><a href="' + ROOT + 'gaming.html">' + esc(T('Gaming')) + '</a></li><li><a href="' + ROOT + 'paczka.html">' + esc(T('Paczka')) + '</a></li><li><a href="' + ROOT + 'sport.html">' + esc(T('Kibic')) + '</a></li><li><a href="' + ROOT + 'visit-poland.html">' + esc(T('Visit Poland')) + '</a></li></ul></div>' +
       '</div>' +
-      '<div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + ' OneClick Poland · <a href="mailto:info@oneclickpoland.com">info@oneclickpoland.com</a></span>' +
+      '<div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + ' OneClick Poland · <a href="mailto:info@oneclickpoland.com">info@oneclickpoland.com</a> · <a href="https://one-click-world.com" target="_blank" rel="noopener">Part of OneClick World</a></span>' +
       '<span><a href="#">' + esc(T('Privacy')) + '</a> · <a href="#">' + esc(T('Terms')) + '</a></span></div>' +
       '</div></footer>';
   }
