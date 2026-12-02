@@ -430,3 +430,21 @@ p.nb-rules{ margin:10px 0 0; }
 .nb-empty{ color:var(--ink-soft); }
 .nb-privacy h2{ font-size:24px; margin-bottom:14px; }
 .nb-privacy p{ font-size:15px; color:var(--ink-soft); max-width:76ch; }
+
+/* Header menu: long labels stack onto two lines when space is tight, instead of running off the edge */
+.main-nav { min-width: 0; }
+.main-nav a { white-space: normal; text-align: center; line-height: 1.2; }
+
+/* ---------- English / Polish switch ---------- */
+.lang-switch { display: inline-flex; flex-shrink: 0; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; margin-left: 4px; }
+.lang-switch button { background: transparent; border: 0; padding: 6px 10px; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--ink); cursor: pointer; line-height: 1; }
+.lang-switch button + button { border-left: 1.5px solid var(--ink); }
+.lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); cursor: default; }
+.lang-switch button:hover:not([aria-pressed="true"]) { background: var(--paper-dim); }
+.lang-switch button:focus-visible { outline: 2px solid var(--terracotta); outline-offset: -3px; }
+@media (max-width: 1180px) {
+  .lang-switch { margin-left: auto; }
+  .lang-switch + .nav-toggle { margin-left: 8px; }
+}
+/* While the Polish dictionary is applied, hide the page body (never the header) to avoid a flash of English. */
+html.i18n-pending body > :not(.site-header) { visibility: hidden; }
