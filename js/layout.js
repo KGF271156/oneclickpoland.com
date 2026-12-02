@@ -20,7 +20,7 @@
   }
   var param = (location.search.match(/[?&]lang=(en|pl)\b/) || [])[1];
   if (param) store('oci-lang', param);
-  var LANG = param || store('oci-lang') || 'en';
+  var LANG = param || store('oci-lang') || window.OCI_DEFAULT_LANG || 'en';  // a page can set OCI_DEFAULT_LANG (the notice board opens in the local language)
   if (LANG !== 'pl') LANG = 'en';
   window.OCI_LANG = LANG;
   document.documentElement.lang = LANG;
@@ -78,7 +78,7 @@
       '</div>' + langSwitch() +
       '<button class="nav-toggle" aria-label="' + esc(T('Menu')) + '" aria-expanded="false" aria-controls="mobile-nav">&#9776;</button>' +
       '</div>' +
-      '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">' + links() + '</nav>' +
+      '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">' + links() + '<a href="' + ROOT + 'noticeboard.html"' + (/noticeboard\.html$/.test(here) ? ' class="is-active" aria-current="page"' : '') + '>' + esc(T('Notice Board')) + '</a>' + '</nav>' +
       '</header>';
   }
   function footerHTML() {
@@ -87,7 +87,7 @@
       '<div class="footer-brand"><a href="' + ROOT + 'index.html" class="logo"><span class="mark"></span> OneClick Poland</a>' +
       '<p>' + esc(T('A live digital window into every voivodeship, city and community of Poland, and the Poles abroad.')) + '</p></div>' +
       '<div><h5>' + esc(T('Explore')) + '</h5><ul><li><a href="' + ROOT + 'regions/index.html">' + esc(T('Regions')) + '</a></li><li><a href="' + ROOT + 'news.html">' + esc(T('News')) + '</a></li><li><a href="' + ROOT + 'live-poland.html">' + esc(T('Live Poland')) + '</a></li></ul></div>' +
-      '<div><h5>' + esc(T('Poland Abroad')) + '</h5><ul><li><a href="' + ROOT + 'culture.html">' + esc(T('Culture')) + '</a></li><li><a href="' + ROOT + 'communities.html">' + esc(T('Communities')) + '</a></li><li><a href="' + ROOT + 'events.html">' + esc(T('Events')) + '</a></li></ul></div>' +
+      '<div><h5>' + esc(T('Poland Abroad')) + '</h5><ul><li><a href="' + ROOT + 'culture.html">' + esc(T('Culture')) + '</a></li><li><a href="' + ROOT + 'communities.html">' + esc(T('Communities')) + '</a></li><li><a href="' + ROOT + 'noticeboard.html">' + esc(T('Notice Board')) + '</a></li><li><a href="' + ROOT + 'events.html">' + esc(T('Events')) + '</a></li></ul></div>' +
       '<div><h5>' + esc(T('Play & Shop')) + '</h5><ul><li><a href="' + ROOT + 'gaming.html">' + esc(T('Gaming')) + '</a></li><li><a href="' + ROOT + 'paczka.html">' + esc(T('Paczka')) + '</a></li><li><a href="' + ROOT + 'sport.html">' + esc(T('Kibic')) + '</a></li><li><a href="' + ROOT + 'visit-poland.html">' + esc(T('Visit Poland')) + '</a></li></ul></div>' +
       '</div>' +
       '<div class="footer-bottom"><span>&copy; ' + new Date().getFullYear() + ' OneClick Poland · <a href="mailto:info@oneclickpoland.com">info@oneclickpoland.com</a> · <a href="https://one-click-world.com" target="_blank" rel="noopener">Part of OneClick World</a></span>' +
